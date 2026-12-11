@@ -1,11 +1,126 @@
 const [hero,...arts]=document.querySelectorAll('canvas');
 function context(el){let d=Math.min(2,devicePixelRatio),w=el.clientWidth,h=el.clientHeight;el.width=w*d;el.height=h*d;let c=el.getContext('2d');c.scale(d,d);return [c,w,h]}
-function wave(t=0){const [c,w,h]=context(hero),{sin,cos,exp}=Math;let n=Math.ceil(w/8);
-for(let j=0;j<82;j++){let z=j/81;c.fillStyle='rgb('+Math.floor(12+60*(1-z))+',85,240)';
-for(let i=0;i<n;i++){let x=i/n,u=x-.15*z+.06;let y=.35+.42*z-.31*exp(-((u-.6)**2)*26)*cos(z*3.6-1.1+t)+.117*sin(u*10+z*4+t)-.16*exp(-((u-.98)**2)*50);
-c.globalAlpha=Math.min(1,x**2*7)*(.25+.7*z);c.beginPath();c.arc(w*x,h*(.045+.83*y),(.8+z*.86)*Math.min(1,w/510+.32),0,7);c.fill()}}}
-let frame;hero.onpointermove=e=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>wave((e.offsetY/hero.clientHeight-.5)*.7))}};
-function draw(){wave();arts.forEach((el,k)=>{let [c,w,h]=context(el);c.fillStyle=['#0f1b35','#e5f2ed','#ebeaff'][k];c.fillRect(0,0,w,h);c.translate(w/2,h/2);c.scale(h/120,h/120)
+// The landscape is rendered once per resize. Only the camera, water and birds move.
+const style=document.createElement('style');
+style.textContent=`
+.hero{background:#fff}
+.hero canvas{width:70%;mask-image:linear-gradient(90deg,transparent,#0003 18%,#000 52%)}
+.motion{position:absolute;bottom:20px;right:3%;display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffffaa;background:#ffffffbb;color:#163860;border-radius:50%;cursor:pointer;backdrop-filter:blur(8px)}
+.motion:hover{background:white}
+.motion svg{width:16px;fill:currentColor;stroke:none}
+@media(max-width:850px){.hero canvas{width:59%}}
+@media(max-width:680px){.hero canvas{width:100%;height:260px;bottom:0;mask-image:linear-gradient(transparent,black 34%)}.intro{padding-bottom:270px}.motion{bottom:12px}}
+`;
+document.head.append(style);
+const button=document.createElement('button');
+button.className='motion';hero.parentNode.append(button);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let playing=!reduce.matches, visible=true, time=0, last=0, frame=0, scene;
+const {PI,sin,cos,exp}=Math;
+function build(){
+  const [ctx,w,h]=context(hero),d=hero.width/w;
+  const layers=[],water=h*.643,sx=w*(w<600?.57:.64),sy=h*.337;
+  let seed=312;
+  const random=()=> (seed=seed*16807%2147483647)/2147483647;
+  function layer(depth){
+    const el=document.createElement('canvas');el.width=hero.width+Math.ceil(64*d);el.height=hero.height;
+    const p=el.getContext('2d');p.scale(d,d);p.translate(32,0);layers.push({el,depth});return p
+  }
+  function gradient(p,y,end,...colors){
+    const g=p.createLinearGradient(0,y,0,end);colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));return g;
+  }
+  function disc(p,x,y,r,fill){p.fillStyle=fill;p.beginPath();p.arc(x,y,r,0,2*PI);p.fill()}
+  const sky=layer(0);
+  sky.fillStyle=gradient(sky,0,water,'#92b9eb','#cedcf8','#ffdbcc','#ffcb99');sky.fillRect(-32,0,w+64,h);
+  const glow=sky.createRadialGradient(sx,sy,0,sx,sy,.47*h);
+  glow.addColorStop(0,'#fff6ca');glow.addColorStop(.42,'#ffe3b785');glow.addColorStop(1,'#ffeedd00');
+  disc(sky,sx,sy,h*.47,glow);disc(sky,sx,sy,h*.072,'#fffde5');
+  for(let i=0;i<45;i++){
+    sky.fillStyle='#fff8e425';sky.beginPath();sky.ellipse(random()*w,random()*sy*1.3,random()*w*.12,random()*h*.003,0,0,PI*2);sky.fill()
+  }
+  function pine(p,x,y,size,color){
+    p.fillStyle=color;p.fillRect(x-size*.012,y-size,size*.024,size);
+    p.beginPath();
+    for(let j=0;j<16;j++){
+      const f=j/16,Y=y-size+size*f*.84,b=size*(.018+f*.16)*(.63+random()*.43);
+      p.moveTo(x,Y-size*.06);p.lineTo(x-b,Y+size*.1);p.lineTo(x,Y+size*.073);p.lineTo(x+b,Y+size*.11)
+    }p.fill()
+  }
+  // Distant ridges fade into the sunset. Successive headlands frame the lake.
+  const colors=[['#a699c4','#fac6b6'],['#868aba','#e8b9bc'],['#676fa8','#cbaec7'],['#445f98','#9ca1c2'],['#2c507e','#7288ab']];
+  colors.forEach(([top,base],k)=>{
+    let p=layer(1+k*1.8),y0=[.465,.51,.57,.626,.695][k],phase=1.7*k;
+    const ridge=x=>{
+      const u=x/w;
+      let a=.098*sin(u*8+phase)+.049*sin(u*18+phase)+.018*cos(u*43-k)+.008*sin(u*96+phase)+.004*cos(u*190+k);
+      return h*(y0+a*(1-.82*exp(-((u-sx/w)**2)*52))-.10*exp(-((u-.99)**2)*42)+random()*.004);
+    };
+    p.fillStyle=gradient(p,h*(y0-.18),water,top,base);
+    p.beginPath();p.moveTo(-32,water);
+    let forest=[];
+    for(let x=-32;x<=w+32;x+=1){let y=Math.min(water,ridge(x));p.lineTo(x,y);if(k>2&&y<water-2)forest.push([x,y])}
+    p.lineTo(w+32,water);p.closePath();p.fill();
+    for(const [x,y] of forest)if(random()<.55)pine(p,x,y+3,h*(.008+random()**2*.031)*(k-2),base+'aa')
+  });
+  let fg=layer(19); // nearest shore
+  for(let side of [1,-1]){
+    let bank=x=>h*(.99-.22*Math.pow(Math.max(0,1-x/(w*.21)),1.3))+(side===1?0:h*.08);
+    fg.save();if(side===1){fg.translate(w,0);fg.scale(-1,1)}
+    for(let j=0;j<2;j++){
+      let color=j?'#102e50':'#214774';
+      fg.fillStyle=color;fg.beginPath();fg.moveTo(-32,h);
+      for(let x=-32;x<w*.26;x++)fg.lineTo(x,bank(x)+j*.05*h+random()*4);
+      fg.lineTo(w*.26,h+10);fg.fill();
+      for(let x=-30;x<w*.23;x+=1+random()*5){
+        let size=h*(.024+(.08+random()**3*.37)*Math.max(0,1-x/(w*.20)));
+        pine(fg,x,bank(x)+j*.05*h+5,size,color)
+      }
+    }fg.restore()
+  }
+  layers.pop();
+  const lake=gradient(ctx,water,h,'#ffddc988','#8ba2c3b0','#305788e8');
+  const shimmer=Array.from({length:250},()=>[random(),random(),random()]);
+  const reflection=document.createElement("canvas");reflection.width=hero.width;reflection.height=hero.height;const mirror=reflection.getContext("2d");
+  scene=t=>{
+    const drift=sin(t*.18);
+    for(let {el,depth} of layers)ctx.drawImage(el,-32+drift*depth,0,el.width/d,h);
+    const shore=water*d;mirror.drawImage(hero,0,0);
+    // Reflect the sky and mountains in narrow strips, with stronger ripples close to the camera.
+    for(let y=0;y<h-water;y+=1.5){
+      const z=y/(h-water),shift=(sin(y*2+t*1.4)+sin(y*.67-t*1.9)+cos(y*4.2+t))*(1+z*4);
+      ctx.drawImage(reflection,0,Math.max(0,shore-(y*1.22+2)*d),hero.width,1.6*d,shift-14,water+y,w+28,2)
+    }
+    ctx.fillStyle=lake;ctx.fillRect(0,water,w,h-water);
+    for(let [a,b,c] of shimmer){
+      let x=sx+(a-.5)*h*(.16+b*.35)+sin(t*.72+c*48)*5;
+      ctx.fillStyle='rgba(255,246,204,'+((.27+.22*sin(t*1.4+c*200))*(1-b))+')';
+      ctx.fillRect(x,water+b*(h-water),h*(.004+.033*c),.6+b)
+    }
+    ctx.strokeStyle='#384769';ctx.lineWidth=Math.max(1,h*.0025);ctx.lineCap='round';
+    for(let [x,y,s] of [[0,0,1],[.037,-.025,.76],[.071,.014,.63],[-.053,.033,.69],[-.083,.023,.52]]){
+      let X=w*(sx/w+.13+x+.052*sin(t*.11)),Y=h*(.23+y+.013*cos(t*.27+s*5)),r=h*.012*s,lift=r*(.46+.28*sin(t*2+s*19));
+      ctx.beginPath();ctx.moveTo(X-r,Y-lift);ctx.quadraticCurveTo(X-r*.35,Y-lift,X,Y);ctx.quadraticCurveTo(X+r*.35,Y-lift,X+r,Y-lift);ctx.stroke()
+    }
+    ctx.drawImage(fg.canvas,-32+drift*19,0,fg.canvas.width/d,h)
+  };scene(time)
+}
+function tick(now){
+  if(!playing||!visible||document.hidden)return;
+  if(now-last>=40){time+=Math.min(.08,(now-last)/1000);last=now;scene(time)}
+  frame=requestAnimationFrame(tick)
+}
+function sync(){
+  cancelAnimationFrame(frame);last=performance.now();
+  button.setAttribute('aria-label',playing?'Pause landscape animation':'Play landscape animation');
+  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(playing?'M5 3h5v18H5zM14 3h5v18h-5z':'M6 3v18l15-9z')+'"/></svg>';
+  if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
+}
+button.onclick=()=>{playing=!playing;sync()};
+reduce.onchange=()=>{playing=!reduce.matches;sync()};
+document.addEventListener('visibilitychange',sync);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(hero);
+build();sync();new ResizeObserver(build).observe(hero);
+function draw(){arts.forEach((el,k)=>{let [c,w,h]=context(el);c.fillStyle=['#0f1b35','#e5f2ed','#ebeaff'][k];c.fillRect(0,0,w,h);c.translate(w/2,h/2);c.scale(h/120,h/120)
 if(!k){let g=c.createRadialGradient(-28,0,2,0,0,65);['#fff4ab','#f8914a','#d64a2e','#822336','#231332'].forEach((v,i)=>g.addColorStop(i/4,v));c.fillStyle=g;c.beginPath();c.arc(0,0,55,0,7);c.fill();c.clip();let seed=732;function branch(x,y,a,r,b){if(!b)return;let rand=()=>((seed=seed*16807%2147483647)/2147483647-.5);let X=x+r*Math.cos(a),Y=y+r*Math.sin(a);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo((X+x)/2+rand()*6,(Y+y)/2+rand()*6,X,Y);c.strokeStyle='#781931ac';c.lineWidth=b*.21;c.stroke();branch(X,Y,a+rand()*.9,r*.88,b-1);branch(X,Y,a+rand()*2,r*.65,b-1)}for(let i=0;i<9;i++)branch(-27,0,i*.7,14,7)}
 else if(k==1){for(let i=-18;i<=18;i++){let y=Math.sin(i*.35)*18;c.fillStyle=i%4?'#188378':'#74b597';c.fillRect(i*10,y-14,6,32+10*Math.cos(i*.45))}}
 else{for(let i=-6;i<=6;i++)for(let j=-2;j<=2;j++){c.fillStyle='rgba(72,57,205,'+(.16+.8*(Math.cos(i*2+j*3)+1)/2)+')';c.beginPath();c.roundRect(i*27-11,j*23-9,22,18,4);c.fill()}}})}
