@@ -1,0 +1,21 @@
+button{font:inherit;cursor:pointer;color:inherit}
+#theme,.player button{display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0}
+#theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);margin:0 -27px}
+#theme:hover{color:var(--blue)}
+.player{position:absolute;bottom:20px;right:calc(3% + 50px);display:flex;align-items:center;padding:0 14px;height:40px;border:1px solid #ffffffaa;background:#ffffffe6;color:#163860;border-radius:22px;backdrop-filter:blur(8px);font-size:.9rem}
+.player button{height:38px;gap:7px}
+.player svg{width:17px;height:17px}
+.player:not(.on) :is(#mute,input){display:none}
+#mute{width:36px;margin-left:4px}
+#volume{accent-color:#2452c7;width:78px;cursor:pointer;margin:0}
+.night{color-scheme:dark;--line:#2b3b55;--blue:#94baff;background:#0c1526}
+.night body{color:#ecf3ff}
+.night .hero{background:#0c1526}
+.night :is(article,p){color:#bccce0}
+.night :is(small,.tag){color:#9abfff}
+.night .cv{background:#305bd5}
+.night footer{background:#121f35}
+.night :is(.player,.motion){background:#0d1f3cdb;color:white;border-color:#ffffff52}
+.night #volume{accent-color:#a6cfff}
+@media(max-width:850px){#theme{margin:0 -7px}}
+@media(max-width:680px){#theme{margin:0}.player{bottom:12px}.player.on #volume{width:clamp(46px,16vw,74px)}}

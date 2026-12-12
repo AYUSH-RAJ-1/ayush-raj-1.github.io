@@ -18,6 +18,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let playing=!reduce.matches, visible=true, time=0, last=0, frame=0, scene;
 const {PI,sin,cos,exp}=Math;
 function build(){
+  const dark=document.documentElement.classList.contains("night");
   const [ctx,w,h]=context(hero),d=hero.width/w;
   const layers=[],water=h*.643,sx=w*(w<600?.57:.64),sy=h*.337;
   let seed=312;
@@ -31,10 +32,17 @@ function build(){
   }
   function disc(p,x,y,r,fill){p.fillStyle=fill;p.beginPath();p.arc(x,y,r,0,2*PI);p.fill()}
   const sky=layer(0);
-  sky.fillStyle=gradient(sky,0,water,'#92b9eb','#cedcf8','#ffdbcc','#ffcb99');sky.fillRect(-32,0,w+64,h);
+  sky.fillStyle=dark?gradient(sky,0,water,"#071329","#203967","#645884","#dd96a1"):gradient(sky,0,water,'#92b9eb','#cedcf8','#ffdbcc','#ffcb99');sky.fillRect(-32,0,w+64,h);
   const glow=sky.createRadialGradient(sx,sy,0,sx,sy,.47*h);
-  glow.addColorStop(0,'#fff6ca');glow.addColorStop(.42,'#ffe3b785');glow.addColorStop(1,'#ffeedd00');
-  disc(sky,sx,sy,h*.47,glow);disc(sky,sx,sy,h*.072,'#fffde5');
+  glow.addColorStop(0,dark?'#adcfff':'#fff6ca');glow.addColorStop(.42,dark?'#789bfa44':'#ffe3b785');glow.addColorStop(1,'#ffeedd00');
+  disc(sky,sx,sy,h*.47,glow);disc(sky,sx,sy,h*.072,dark?'#eff8ff':'#fffde5');
+  if(dark){
+    let star=83;const pick=()=> (star=star*16807%2147483647)/2147483647;
+    for(let i=0;i<180;i++){
+      const x=pick()*w,y=pick()*.45*h;
+      if(Math.hypot(x-sx,y-sy)>.1*h)disc(sky,x,y,.25+pick()*.9,'rgba(233,245,255,'+(.22+.7*pick())+')')
+    }
+  }
   for(let i=0;i<45;i++){
     sky.fillStyle='#fff8e425';sky.beginPath();sky.ellipse(random()*w,random()*sy*1.3,random()*w*.12,random()*h*.003,0,0,PI*2);sky.fill()
   }
@@ -47,7 +55,7 @@ function build(){
     }p.fill()
   }
   // Distant ridges fade into the sunset. Successive headlands frame the lake.
-  const colors=[['#a699c4','#fac6b6'],['#868aba','#e8b9bc'],['#676fa8','#cbaec7'],['#445f98','#9ca1c2'],['#2c507e','#7288ab']];
+  const colors=dark?[['#534f87','#9b789f'],['#3c4679','#806b98'],['#273962','#645c89'],['#1a3056','#474d75'],['#102545','#243960']]:[['#a699c4','#fac6b6'],['#868aba','#e8b9bc'],['#676fa8','#cbaec7'],['#445f98','#9ca1c2'],['#2c507e','#7288ab']];
   colors.forEach(([top,base],k)=>{
     let p=layer(1+k*1.8),y0=[.465,.51,.57,.626,.695][k],phase=1.7*k;
     const ridge=x=>{
@@ -67,7 +75,7 @@ function build(){
     let bank=x=>h*(.99-.22*Math.pow(Math.max(0,1-x/(w*.21)),1.3))+(side===1?0:h*.08);
     fg.save();if(side===1){fg.translate(w,0);fg.scale(-1,1)}
     for(let j=0;j<2;j++){
-      let color=j?'#102e50':'#214774';
+      let color=dark?(j?'#050f21':'#0b1c32'):j?'#102e50':'#214774';
       fg.fillStyle=color;fg.beginPath();fg.moveTo(-32,h);
       for(let x=-32;x<w*.26;x++)fg.lineTo(x,bank(x)+j*.05*h+random()*4);
       fg.lineTo(w*.26,h+10);fg.fill();
@@ -78,7 +86,7 @@ function build(){
     }fg.restore()
   }
   layers.pop();
-  const lake=gradient(ctx,water,h,'#ffddc988','#8ba2c3b0','#305788e8');
+  const lake=dark?gradient(ctx,water,h,"#796daf77","#243e6899","#08182dfa"):gradient(ctx,water,h,'#ffddc988','#8ba2c3b0','#305788e8');
   const shimmer=Array.from({length:250},()=>[random(),random(),random()]);
   const reflection=document.createElement("canvas");reflection.width=hero.width;reflection.height=hero.height;const mirror=reflection.getContext("2d");
   scene=t=>{
@@ -93,10 +101,10 @@ function build(){
     ctx.fillStyle=lake;ctx.fillRect(0,water,w,h-water);
     for(let [a,b,c] of shimmer){
       let x=sx+(a-.5)*h*(.16+b*.35)+sin(t*.72+c*48)*5;
-      ctx.fillStyle='rgba(255,246,204,'+((.27+.22*sin(t*1.4+c*200))*(1-b))+')';
+      ctx.fillStyle=(dark?'rgba(201,227,255,':'rgba(255,246,204,')+((.27+.22*sin(t*1.4+c*200))*(1-b))+')';
       ctx.fillRect(x,water+b*(h-water),h*(.004+.033*c),.6+b)
     }
-    ctx.strokeStyle='#384769';ctx.lineWidth=Math.max(1,h*.0025);ctx.lineCap='round';
+    ctx.strokeStyle=dark?'#111c36':'#384769';ctx.lineWidth=Math.max(1,h*.0025);ctx.lineCap='round';
     for(let [x,y,s] of [[0,0,1],[.037,-.025,.76],[.071,.014,.63],[-.053,.033,.69],[-.083,.023,.52]]){
       let X=w*(sx/w+.13+x+.052*sin(t*.11)),Y=h*(.23+y+.013*cos(t*.27+s*5)),r=h*.012*s,lift=r*(.46+.28*sin(t*2+s*19));
       ctx.beginPath();ctx.moveTo(X-r,Y-lift);ctx.quadraticCurveTo(X-r*.35,Y-lift,X,Y);ctx.quadraticCurveTo(X+r*.35,Y-lift,X+r,Y-lift);ctx.stroke()
