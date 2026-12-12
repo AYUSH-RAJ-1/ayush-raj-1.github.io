@@ -55,3 +55,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 #radio #tracks button[aria-current=true]{color:var(--primary);background:var(--selected)}
 @media(max-height:700px){#cover canvas:first-child{height:84px}#radio #tracks button{height:49px}.loud{margin:0 auto 4px}#song{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){#radio[open],.playing i{animation:none}}
+.hero .motion{width:auto;display:flex;gap:7px;padding:0 14px;right:3%;top:18px;bottom:auto;font-size:.875rem;border-radius:24px;z-index:2}
+.hero .motion svg{width:13px}
+.hero .player{right:3%;padding:0 3px 0 14px;z-index:3}
+#quick{margin-left:10px;border-radius:50%;height:32px;width:32px;background:#2452c7;color:white}
+#quick:hover{background:#153998}
+#quick svg{width:15px;pointer-events:none}
+#quick svg,#toggle svg,.motion svg{pointer-events:none}
+@media(max-width:680px){.hero .motion{top:auto;bottom:12px;left:3%;right:auto;padding:0 10px;font-size:13px}.hero .player{padding-left:10px;font-size:13px}#quick{margin-left:6px}}
+@media(max-width:359px){.hero .player .bars{display:none}}
