@@ -1,4 +1,4 @@
-const [hero,...arts]=document.querySelectorAll('canvas');
+const [hero,...arts]=document.querySelectorAll('main canvas');
 function context(el){let d=Math.min(2,devicePixelRatio),w=el.clientWidth,h=el.clientHeight;el.width=w*d;el.height=h*d;let c=el.getContext('2d');c.scale(d,d);return [c,w,h]}
 // The landscape is rendered once per resize. Only the camera, water and birds move.
 const style=document.createElement('style');
