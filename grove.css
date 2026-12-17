@@ -1,0 +1,107 @@
+html{scroll-padding-top:88px}
+body{--ink:#15203a;--haze:#f5f8ff;color:var(--ink)}
+.night body{--ink:#f4f3ff;--haze:#151930}
+header{position:sticky;top:0;z-index:7;backdrop-filter:blur(20px);background:#ffffffed}
+.night header{background:#0c1023ed}
+.bar{height:74px}
+header nav a[aria-current]::after{transform:scaleX(1)}
+header nav a[aria-current]{color:var(--blue)}
+.hero .intro{padding:clamp(66px,6vw,105px) 0}
+.intro h1{font-size:clamp(4.2rem,7.6vw,7.4rem);line-height:1.02;margin:20px 0 24px;letter-spacing:-.069em}
+.intro p{max-width:475px;line-height:1.55;font-size:clamp(1.08rem,1.5vw,1.25rem);text-wrap:pretty}
+.intro .social{margin-top:25px;align-items:center;gap:10px 21px}
+.hero .intro .social a{background:none;border:0;padding:6px 0;min-height:40px;font-size:.94rem}
+.hero .intro .social a:hover{color:var(--blue);transform:translateY(-2px)}
+.hero .research-jump{font-size:.96rem;gap:12px;margin-top:24px}
+.hero .research-jump span{display:grid;place-items:center;border-radius:50%;background:var(--haze);border:1px solid var(--edge);width:32px;height:32px}
+.hero .forest-shore{display:block;opacity:.86}
+html:not(.night) .forest-shore{opacity:.78;filter:sepia(.19) saturate(.9)}
+.cabin-light{filter:drop-shadow(0 0 5px #ffaf42)}
+.night .cabin-light{filter:drop-shadow(0 0 7px #ff9329) drop-shadow(0 0 3px #ffd16f)}
+.hero .player,.hero .motion{bottom:22px;top:auto;box-shadow:0 2px 16px #081c4522}
+.hero .motion{right:calc(3% + 139px)}
+.hero .player{width:130px;justify-content:space-between}
+.hero #quick svg{fill:none;stroke-width:2.4}
+#radio .sound-switch[aria-pressed=true]{color:var(--primary);background:var(--selected)}
+#radio .sound-art{height:100px;background:var(--haze)}
+#radio .sound-art canvas{width:100%;height:100%;display:block;object-fit:cover}
+#radio #closeRadio{font-size:1.5rem}
+#research{padding-top:50px}
+#research>h2:after,#about>h2:after{display:none}
+#research>h2,#about>h2{margin-bottom:26px;font-size:clamp(2rem,3vw,2.65rem)}
+#research summary{grid-template-columns:minmax(150px,20%) 1fr 42px;gap:clamp(18px,2.4vw,32px);padding:16px}
+#research summary .art{display:block;width:100%;height:auto;aspect-ratio:1.82}
+#research details{background:var(--panel);box-shadow:none;border-radius:16px;margin-top:16px}
+#research details[open]{box-shadow:var(--soft-shadow)}
+#research summary>div{min-width:0}
+#research summary h3{font-size:clamp(1.3rem,1.95vw,1.65rem);line-height:1.24}
+#research small{letter-spacing:.065em;font-size:.81rem}
+#research article{margin:0 6% 24px calc(20% + 38px);line-height:1.72;max-width:740px}
+#research article a,#about a{color:var(--blue);text-underline-offset:4px}
+#research summary:after{margin-right:2px;line-height:38px}
+#research summary:hover:after,#research details[open] summary:after{color:var(--blue);background:var(--haze)}
+#research details[open] summary:after{content:'−'}
+#research :is(article,summary) p{text-wrap:pretty}
+#research .experiment{margin-top:20px;border-radius:14px;background:var(--haze);padding:18px 21px;border:1px solid var(--edge);font-size:.96rem}
+.experiment h4{font-size:1.14rem;margin:0 0 6px;color:var(--ink)}
+.experiment label{display:flex;justify-content:space-between;gap:8px;margin-top:14px;color:var(--ink);font-weight:bold}
+.experiment input{width:100%;margin:8px 0;accent-color:var(--blue)}
+.battery{display:flex;gap:4px;height:30px;margin:8px 0 14px}
+.battery i{flex:1;border-radius:5px;background:#188574}
+.night .battery i{background:#6ce2bf}
+.battery i.now{background:var(--glow)}
+.experiment output{display:block;color:var(--ink)}
+.experiment .key{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;flex-wrap:wrap}
+.key b:before{content:'';display:inline-block;width:9px;height:9px;background:var(--glow);margin-right:7px;border-radius:2px}
+.key b:last-child:before{background:#188574}
+.night .key b:last-child:before{background:#6ce2bf}
+#about .cols>div{background:var(--panel);box-shadow:none}
+#about .cols h3{font-size:1.32rem}
+.skills{display:flex;gap:7px;list-style:none;flex-wrap:wrap;padding:0;margin:14px 0 0}
+.skills li{border:1px solid var(--edge);padding:4px 10px;border-radius:7px;font-size:.9rem;background:var(--haze)}
+#outside-the-lab{overflow:hidden;position:relative}
+#outside-the-lab .court{display:block;width:100%;height:110px;margin-bottom:21px;border-radius:12px;stroke:none}
+#contact .block{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:25px}
+#contact .contact-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#contact a{font-size:clamp(1rem,1.65vw,1.3rem);margin:0}
+#copyEmail{display:flex;align-items:center;gap:7px;padding:9px 12px;color:var(--ink);border:1px solid var(--edge);border-radius:10px;background:var(--panel);font-size:.9rem}
+#copyEmail svg{width:16px}
+#copyEmail:hover{color:var(--blue)}
+#contact .end{display:flex;justify-content:space-between;padding:20px 0 30px;border-top:1px solid var(--edge)}
+#contact .end a{font-size:.94rem}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+@media(max-width:880px){
+ #research summary{grid-template-columns:140px 1fr 40px}
+ #research article{margin:0 26px 24px}
+ .hero .intro .social{gap:11px}
+}
+@media(max-width:680px){
+ html{scroll-padding-top:113px}
+ .bar{height:auto;gap:4px}
+ header nav a{font-size:.9rem}
+ .hero .intro{padding:44px 0 285px}
+ .intro h1{font-size:clamp(3rem,15vw,5rem);margin:14px 0 17px}
+ .hero .intro .social{gap:16px;margin-top:17px}
+ .hero .intro .social a{font-size:.88rem}
+ .hero .research-jump{display:none}
+ .hero .motion,.hero .player{bottom:13px}
+ .hero .motion{right:auto}
+ .hero .player{width:118px}
+ #research{padding-top:37px}
+ #research summary{grid-template-columns:1fr 36px;gap:13px;padding:13px}
+ #research summary .art{grid-column:1/-1;aspect-ratio:2.65}
+ #research summary:after{line-height:32px;margin:0}
+ #research article{margin:0 16px 18px}
+ #research .experiment{padding:13px}
+ #research small{font-size:.77rem}
+ #about .cols>div{padding:18px}
+ #contact .block{padding-bottom:32px}
+ .listening #contact{padding-bottom:60px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .glints{animation:glimmer 3.5s ease-in-out infinite alternate}
+ @keyframes glimmer{from{opacity:.25;transform:translateX(-3px)}to{opacity:.86;transform:translateX(3px)}}
+ .still .glints{animation-play-state:paused}
+ .battery i{transition:background .22s}
+ .hero .intro .social a{transition:transform .2s,color .2s}
+}

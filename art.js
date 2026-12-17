@@ -132,6 +132,26 @@ function build(){
     }
     ctx.restore()
   }
+  const drops=Array.from({length:Math.round(w*.44)},()=>[random(),random(),random()]);
+  function drizzle(t){
+    ctx.save();
+    ctx.strokeStyle=dark?'#e6f1ff':'#f5fcff';ctx.lineWidth=1;
+    for(let band=0;band<3;band++){
+      ctx.globalAlpha=.19+band*.08;ctx.beginPath();
+      for(const [a,b,c] of drops){
+        if(Math.floor(c*3)!==band)continue;
+        const span=h*(.65+.35*b),speed=210+260*c;
+        const y=(b*h+t*speed)%span;
+        const x=((a*w*1.3-y*.2+w*1.3)%(w*1.3)),len=5+12*c;
+        ctx.moveTo(x,y);ctx.lineTo(x-len*.2,y+len);
+        if(y<speed*.15&&span>water){
+          ctx.moveTo(x-span*.2+5,span);ctx.ellipse(x-span*.2,span,5,1,0,0,PI*2)
+        }
+      }
+      ctx.stroke()
+    }
+    ctx.restore()
+  }
   const touches=[];
   hero.onpointerdown=e=>{
     if(!playing||e.offsetY<water)return;
@@ -166,8 +186,8 @@ function build(){
     }ctx.restore()
   }
   scene=t=>{
-    const drift=sin(t*.18);
-    for(let {el,depth} of layers){ctx.drawImage(el,-32+drift*depth,0,el.width/d,h);if(depth===0)atmosphere(t)}
+    const drift=sin(t*.18), raining=document.documentElement.classList.contains("rainy");
+    for(let {el,depth} of layers){ctx.drawImage(el,-32+drift*depth,0,el.width/d,h);if(depth===0&&!raining)atmosphere(t)}
     const shore=water*d;mirror.drawImage(hero,0,0);
     // Reflect the sky and mountains in narrow strips, with stronger ripples close to the camera.
     for(let y=0;y<h-water;y+=1.5){
@@ -182,11 +202,11 @@ function build(){
     }
     waterLife(t);
     ctx.strokeStyle=dark?'#111c36':'#384769';ctx.lineWidth=Math.max(1,h*.0025);ctx.lineCap='round';
-    for(let [x,y,s] of [[0,0,1],[.037,-.025,.76],[.071,.014,.63],[-.053,.033,.69],[-.083,.023,.52]]){
+    if(!raining)for(let [x,y,s] of [[0,0,1],[.037,-.025,.76],[.071,.014,.63],[-.053,.033,.69],[-.083,.023,.52]]){
       let X=w*(1.16-(t*.029+.32)%1.38+x),Y=h*(.23+y+.013*cos(t*.27+s*5)),r=h*.012*s,lift=r*(.46+.28*sin(t*4+s*19));
       ctx.beginPath();ctx.moveTo(X-r,Y-lift);ctx.quadraticCurveTo(X-r*.35,Y-lift,X,Y);ctx.quadraticCurveTo(X+r*.35,Y-lift,X+r,Y-lift);ctx.stroke()
     }
-    ctx.drawImage(fg.canvas,-32+drift*19,0,fg.canvas.width/d,h);fireflies(t)
+    ctx.drawImage(fg.canvas,-32+drift*19,0,fg.canvas.width/d,h);if(raining){ctx.fillStyle="#18365355";ctx.fillRect(0,0,w,h);drizzle(t)}else fireflies(t)
   };scene(time)
 }
 function tick(now){
@@ -195,7 +215,7 @@ function tick(now){
   frame=requestAnimationFrame(tick)
 }
 function sync(){
-  cancelAnimationFrame(frame);last=performance.now();
+  document.documentElement.classList.toggle("still",!playing);cancelAnimationFrame(frame);last=performance.now();
   button.setAttribute('aria-label',playing?'Pause landscape animation':'Play landscape animation');
   button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(playing?'M5 3h5v18H5zM14 3h5v18h-5z':'M6 3v18l15-9z')+'"/></svg>';
   button.title=button.getAttribute("aria-label");button.append(playing?"Pause scene":"Play scene");
@@ -208,6 +228,21 @@ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).obser
 build();sync();new ResizeObserver(build).observe(hero);
 function draw(){arts.forEach((el,k)=>{let [c,w,h]=context(el);c.fillStyle=['#0f1b35','#e5f2ed','#ebeaff'][k];c.fillRect(0,0,w,h);c.translate(w/2,h/2);c.scale(h/120,h/120)
 if(!k){let g=c.createRadialGradient(-28,0,2,0,0,65);['#fff4ab','#f8914a','#d64a2e','#822336','#231332'].forEach((v,i)=>g.addColorStop(i/4,v));c.fillStyle=g;c.beginPath();c.arc(0,0,55,0,7);c.fill();c.clip();let seed=732;function branch(x,y,a,r,b){if(!b)return;let rand=()=>((seed=seed*16807%2147483647)/2147483647-.5);let X=x+r*Math.cos(a),Y=y+r*Math.sin(a);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo((X+x)/2+rand()*6,(Y+y)/2+rand()*6,X,Y);c.strokeStyle='#781931ac';c.lineWidth=b*.21;c.stroke();branch(X,Y,a+rand()*.9,r*.88,b-1);branch(X,Y,a+rand()*2,r*.65,b-1)}for(let i=0;i<9;i++)branch(-27,0,i*.7,14,7)}
-else if(k==1){for(let i=-18;i<=18;i++){let y=Math.sin(i*.35)*18;c.fillStyle=i%4?'#188378':'#74b597';c.fillRect(i*10,y-14,6,32+10*Math.cos(i*.45))}}
-else{for(let i=-6;i<=6;i++)for(let j=-2;j<=2;j++){c.fillStyle='rgba(72,57,205,'+(.16+.8*(Math.cos(i*2+j*3)+1)/2)+')';c.beginPath();c.roundRect(i*27-11,j*23-9,22,18,4);c.fill()}}})}
-new ResizeObserver(draw).observe(document.body);draw()
+else if(k===1){
+ c.fillStyle='#102e33';c.fillRect(-w,-h,w*2,h*2);
+ c.lineWidth=1.8;c.strokeStyle='#8fead8';c.beginPath();c.roundRect(-53,-25,101,50,6);c.stroke();
+ c.fillStyle='#8fead8';c.fillRect(51,-9,5,18);
+ for(let j=0;j<6;j++){c.fillStyle=j<4?'#5cd4b2':'#285253';c.fillRect(j*15-46,-18,12,36)}
+ c.strokeStyle='#95e2d460';c.lineWidth=1;c.beginPath();
+ for(let x=-180;x<180;x++)c.lineTo(x,41+5*Math.sin(x*.09)+3*Math.cos(x*.16));c.stroke()
+}else{
+ c.fillStyle='#241c46';c.fillRect(-w,-h,w*2,h*2);
+ for(let j=0;j<5;j++)for(let i=0;i<5;i++){
+  const x=-68+i*34,y=-32+j*16;
+  c.fillStyle=i<3?'hsl('+(248+j*8)+' 80% '+(63+12*Math.sin(i*7+j*3))+'%)':'#423864';
+  c.beginPath();c.roundRect(x-14,y-5,28,10,3);c.fill();
+  if(i>=3){c.strokeStyle='#b6a4f9';c.setLineDash([3,3]);c.stroke()}
+ }
+}})}
+let prevWidth=0;
+new ResizeObserver(()=>{if(prevWidth!==document.body.clientWidth){prevWidth=document.body.clientWidth;draw()}}).observe(document.body);draw()
