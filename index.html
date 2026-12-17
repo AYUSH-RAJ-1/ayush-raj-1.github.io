@@ -2,7 +2,7 @@
 .neon-shore{display:none;position:absolute;top:0;right:0;width:70%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 30%)}
 .night .neon-shore{display:block}.night{--line:#302d4a;--blue:#b9beff;background:#0c1023}.night .hero{background:#0c1023}.night .hero canvas{filter:hue-rotate(9deg) saturate(1.14)}.night :is(.tag,small){color:#edb4d8}.night footer{background:#11152d}
 .night :is(.player,.motion){background:#15142bdf;border-color:#c9b6ff66}.night #quick{background:#6a4f96}.night #radio{--paper:#17152b;--primary:#f4bce0;--selected:#322642;--muted:#d7c8e4}.night .cv{background:#5d4592}
-#radio .sound-art{height:95px;border-radius:15px;background:radial-gradient(ellipse at 72% 40%,#f8cfa8 0 5%,transparent 6%),linear-gradient(160deg,#151937,#54416f 55%,#d18aab 56%,#473153 58%,#181a37 93%);position:relative;overflow:hidden}#radio .sound-art span{position:absolute;inset:auto auto 11px 13px;color:#fff;font:600 .67rem monospace;letter-spacing:.18em;text-transform:uppercase}
+#radio{max-height:calc(100dvh - 24px);overflow-y:auto}#radio .sound-art{height:84px;border-radius:15px;background:radial-gradient(ellipse at 72% 40%,#f8cfa8 0 5%,transparent 6%),linear-gradient(160deg,#151937,#54416f 55%,#d18aab 56%,#473153 58%,#181a37 93%);position:relative;overflow:hidden}#radio .sound-art span{position:absolute;inset:auto auto 11px 13px;color:#fff;font:600 .67rem monospace;letter-spacing:.18em;text-transform:uppercase}
 #radio .sound-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:12px 1px;border-bottom:1px solid var(--line)}#radio .sound-row small{display:block;color:var(--muted);font:normal .8rem/1.35 Inter,sans-serif;text-transform:none;letter-spacing:0}#radio .sound-row label{grid-column:1/-1;display:grid;grid-template-columns:4.5em 1fr;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}#radio .sound-switch{width:auto;height:33px;padding:0 12px;border:1px solid var(--line);border-radius:9px}#soundNote{font-size:.8rem;line-height:1.45;margin:10px 0 2px;color:var(--muted)}#quick[aria-pressed=true]{background:#72549b}#quick:disabled,#radio button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:850px){.neon-shore{width:59%}}@media(max-width:680px){.neon-shore{width:100%;height:260px;top:auto;bottom:0;mask-image:linear-gradient(180deg,transparent,#000 30%)}}
 </style><style id="portfolio-polish">
@@ -83,11 +83,12 @@ header nav a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
 </section>
 <section id=about class="wrap block"><h2>About me</h2><div class=cols><div><h3>Education</h3><p>I’m pursuing a BS in Engineering Sciences with a focus on Data Science at IISER Bhopal. I expect to graduate in 2027.</p><div id="lds-lab"><h3>Research affiliation</h3><p>Member, LDS Lab, Department of Data Science and Engineering, IISER Bhopal.<br>Principal investigator: <a href="https://vivekdeulkar.github.io/#research-focus" style="text-decoration:underline">Dr. Vivek Deulkar</a>.</p></div><h3>Technical skills</h3><p>I work with Python, C, PyTorch, scikit-learn, XGBoost, Hugging Face Transformers, NumPy, pandas, Gymnasium and GitHub.</p></div><div id="outside-the-lab"><h3>Outside the lab</h3><p>I also like playing badminton. I spent two years as badminton coordinator at IISER Bhopal, helping run Sangharsh and the IISM trials. Juggling all those match schedules got hectic. Given the choice, I’d play in the tournament again. Run it again? No thanks.</p><p>I won the campus Winter League and finished second in mixed doubles at Sangharsh 2024. These days, I just play every now and then.</p><p>Off the court, I spent two years in the National Cadet Corps.</p></div></div></section>
 </main><footer id=contact><div class="wrap block"><h2>Get in touch</h2><p>I’m looking for research and machine learning internships.</p><a href="mailto:ayushraj06032004@gmail.com">ayushraj06032004@gmail.com</a></div></footer><script src="art.js?v=lakes3"></script><dialog id="radio" aria-labelledby="soundTitle">
-<div class="radiohead"><strong id="soundTitle">Lake sounds</strong><button id="closeRadio" aria-label="Close sound controls">×</button></div>
+<div class="radiohead"><strong id="soundTitle">Ambient sounds</strong><button id="closeRadio" aria-label="Close sound controls">×</button></div>
 <div class="sound-art" aria-hidden="true"><span>After the lights</span></div>
 <div class="sound-row"><div><strong>Still Water</strong><small>Soft keys · no drums</small></div><button class="sound-switch" id="musicSwitch" aria-label="Toggle Still Water music" aria-pressed="false">Play</button><label>Music level <input id="musicLevel" type="range" min="0" max="100" value="28" aria-label="Music volume"></label></div>
-<div class="sound-row"><div><strong>Lake at Night</strong><small>Water lapping and a light breeze</small></div><button class="sound-switch" id="natureSwitch" aria-label="Toggle lake ambience" aria-pressed="false">Play</button><label>Lake level <input id="natureLevel" type="range" min="0" max="100" value="34" aria-label="Lake ambience volume"></label></div>
-<p id="soundNote" role="status">Play either sound on its own, or layer them together.</p>
+<div class="sound-row"><div><strong>Lake at Night</strong><small>Gentle ripples over a steady breeze</small></div><button class="sound-switch" id="natureSwitch" aria-label="Toggle lake ambience" aria-pressed="false">Play</button><label>Lake level <input id="natureLevel" type="range" min="0" max="100" value="34" aria-label="Lake ambience volume"></label></div>
+<div class="sound-row"><div><strong>Soft Rain</strong><small>Steady rainfall · no thunder</small></div><button class="sound-switch" id="rainSwitch" aria-label="Toggle soft rain" aria-pressed="false">Play</button><label>Rain level <input id="rainLevel" type="range" min="0" max="100" value="31" aria-label="Rain volume"></label></div>
+<p id="soundNote" role="status">Play any sound on its own, or layer them together.</p>
 </dialog><script>(()=>{
 'use strict';
 const $=id=>document.getElementById(id), root=document.documentElement, theme=$('theme'), radio=$('radio'), launcher=$('listen'), quick=$('quick'), note=$('soundNote');
@@ -99,8 +100,8 @@ setTheme(root.classList.contains('night'),false);theme.onclick=()=>{setTheme(!ro
 launcher.onclick=()=>{if(!radio.open){radio.showModal();launcher.setAttribute('aria-expanded','true')}};
 $('closeRadio').onclick=()=>radio.close();radio.onclose=()=>launcher.setAttribute('aria-expanded','false');
 radio.onclick=e=>{if(e.target===radio){const b=radio.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)radio.close()}};
-const parts=[{button:$('musicSwitch'),volume:$('musicLevel'),on:false},{button:$('natureSwitch'),volume:$('natureLevel'),on:false}];
-let ac,seq=0,next=0,timer=0,water=null,windPulse=null,busy=false;
+const parts=[{button:$('musicSwitch'),volume:$('musicLevel'),on:false},{button:$('natureSwitch'),volume:$('natureLevel'),on:false},{button:$('rainSwitch'),volume:$('rainLevel'),on:false}];
+let ac,seq=0,next=0,timer=0,busy=false;
 const voices=new Set(), Audio=window.AudioContext||window.webkitAudioContext;
 function sync(){parts.forEach(p=>{p.button.setAttribute('aria-pressed',String(p.on));p.button.textContent=p.on?'Pause':'Play'});quick.title=parts[0].on?'Pause soft music':'Play soft music';quick.setAttribute('aria-label',quick.title);quick.setAttribute('aria-pressed',String(parts[0].on));quick.innerHTML=svg(parts[0].on?'M8 5v14m8-14v14':'m8 5 11 7-11 7z');launcher.classList.toggle('playing',parts.some(p=>p.on));document.body.classList.toggle('listening',parts.some(p=>p.on))}
 function fade(p){if(!ac)return;const g=p.bus.gain,t=ac.currentTime;g.cancelScheduledValues(t);const vol=Number(p.volume.value)/100;g.setTargetAtTime(p.on?vol*vol:0,t,.075)}
@@ -110,11 +111,59 @@ function tone(m,t,a,hold){const o=ac.createOscillator(),g=ac.createGain();o.type
 function schedule(){if(!parts[0].on)return;if(next<ac.currentTime)next=ac.currentTime+.03;while(next<ac.currentTime+.21){const ch=chords[seq++%chords.length];[0,.36,1.05,2.05,3.25].forEach((dt,i)=>{tone(ch[i],next+dt,i===0?.095:.071,2.6+i*.13);if(i>0)tone(ch[i]+12,next+dt,.009,1.2)});next+=5.25}}
 function startMusic(){next=ac.currentTime+.04;schedule();timer=setInterval(schedule,105)}
 function stopMusic(){clearInterval(timer);const stop=ac.currentTime+.33;voices.forEach(v=>{try{v.stop(stop)}catch{}})}
-function startNature(){const len=ac.sampleRate*16,b=ac.createBuffer(2,len,ac.sampleRate);let seed=194;for(let k=0;k<2;k++){const d=b.getChannelData(k);let q=0;for(let i=0;i<len;i++){seed=seed*16807%2147483647;q=.87*q+.13*(seed/2147483647*2-1);const edge=Math.min(1,i/(ac.sampleRate*.12),(len-i-1)/(ac.sampleRate*.12));d[i]=q*edge}}water=ac.createBufferSource();water.buffer=b;water.loop=true;
-const low=ac.createBiquadFilter(),high=ac.createBiquadFilter(),swell=ac.createGain(),wind=ac.createBiquadFilter(),bed=ac.createGain();low.type='lowpass';low.frequency.value=900;high.type='highpass';high.frequency.value=170;wind.type='lowpass';wind.frequency.value=270;bed.gain.value=.26;swell.gain.value=.37;
-water.connect(low).connect(high).connect(swell).connect(parts[1].bus);water.connect(wind).connect(bed).connect(parts[1].bus);windPulse=ac.createOscillator();windPulse.frequency.value=.23;const mod=ac.createGain();mod.gain.value=.27;windPulse.connect(mod).connect(swell.gain);water.start();windPulse.start()}
-function stopNature(){const t=ac.currentTime+.32;water.stop(t);windPulse.stop(t);water=windPulse=null}
-async function toggle(i){if(busy||!Audio)return;busy=true;try{if(!ac)init();if(ac.state!=='running')await ac.resume();if(ac.state!=='running')throw Error('Audio unavailable');const p=parts[i];p.on=!p.on;fade(p);if(i===0)p.on?startMusic():stopMusic();else p.on?startNature():stopNature();note.textContent='Play either sound on its own, or layer them together.';sync()}catch{note.textContent='Audio could not start in this browser.'}finally{busy=false}}
+// Crossfade over the wrap without lowering the noise floor. No timers are needed to loop either ambience.
+const beds=new Map();
+function ambientBuffer(kind){
+ if(beds.has(kind))return beds.get(kind);
+ const rate=24000, length=rate*18, overlap=rate, buffer=ac.createBuffer(2,length,rate);
+ let seed=kind===1?194:8129;
+ const rand=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+ for(let channel=0;channel<2;channel++){
+  const raw=new Float32Array(length+overlap);
+  for(let i=0;i<raw.length;i++)raw[i]=2*rand()-1;
+  if(kind===2){
+   for(let i=0;i<raw.length-340;){
+    i+=Math.floor(rate*(.018+.066*rand()));
+    const pitch=(410+1160*rand())*Math.PI*2/rate, amp=.06+.17*rand();
+    for(let j=0;j<240&&i+j<raw.length;j++)raw[i+j]+=amp*Math.sin(j*pitch)*Math.exp(-j/54)*Math.min(1,j/12);
+   }
+  }
+  const track=buffer.getChannelData(channel);
+  track.set(raw.subarray(0,length));
+  for(let i=0;i<overlap;i++){
+   const phase=i/(overlap-1)*Math.PI*.5;
+   track[i]=raw[length+i]*Math.cos(phase)+raw[i]*Math.sin(phase);
+  }
+ }
+ beds.set(kind,buffer);
+ return buffer;
+}
+function startAmbience(kind){
+ const layer=parts[kind], source=ac.createBufferSource(), output=ac.createGain(), nodes=[source,output];
+ const filter=(type,hz)=>{const node=ac.createBiquadFilter();node.type=type;node.frequency.value=hz;node.Q.value=.55;nodes.push(node);return node};
+ const gain=value=>{const node=ac.createGain();node.gain.value=value;nodes.push(node);return node};
+ const sway=(target,rate,depth)=>{const osc=ac.createOscillator();osc.frequency.value=rate;osc.connect(gain(depth)).connect(target);nodes.push(osc);osc.start();return osc};
+ source.buffer=ambientBuffer(kind);source.loop=true;
+ let drift=[];
+ if(kind===1){
+  source.connect(filter('highpass',90)).connect(filter('lowpass',680)).connect(gain(.80)).connect(output);
+  const wash=gain(.59);
+  source.connect(filter('bandpass',820)).connect(wash).connect(output);
+  drift=[sway(wash.gain,.21,.15),sway(wash.gain,.093,.10)];
+ }else{
+  source.connect(filter('highpass',260)).connect(filter('lowpass',3050)).connect(gain(.7)).connect(output);
+ }
+ const t=ac.currentTime;
+ output.gain.setValueAtTime(0,t);output.gain.linearRampToValueAtTime(1,t+.22);output.connect(layer.bus);
+ source.onended=()=>nodes.forEach(node=>node.disconnect());
+ source.start();layer.ambient={source,output,drift};
+}
+function stopAmbience(kind){
+ const layer=parts[kind];if(!layer.ambient)return;
+ const {source,output,drift}=layer.ambient,t=ac.currentTime;
+ output.gain.setTargetAtTime(0,t,.04);source.stop(t+.28);drift.forEach(osc=>osc.stop(t+.28));layer.ambient=null;
+}
+async function toggle(i){if(busy||!Audio)return;busy=true;try{if(!ac)init();if(ac.state!=='running')await ac.resume();if(ac.state!=='running')throw Error('Audio unavailable');const p=parts[i];p.on=!p.on;fade(p);if(i===0)p.on?startMusic():stopMusic();else if(p.on)startAmbience(i);else stopAmbience(i);note.textContent='Play any sound on its own, or layer them together.';sync()}catch{note.textContent='Audio could not start in this browser.'}finally{busy=false}}
 parts.forEach((p,i)=>{const key='lake-audio-'+i,v=stored(key);if(v!==null)p.volume.value=v;p.volume.oninput=()=>{fade(p);save(key,p.volume.value)};p.button.onclick=()=>toggle(i);p.button.disabled=!Audio});quick.onclick=()=>toggle(0);quick.disabled=!Audio;
 if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>document.body.classList.toggle('away',!entry.isIntersecting)).observe(document.querySelector('.hero'));sync();
 })();</script><script id="portfolio-motion">(()=>{
