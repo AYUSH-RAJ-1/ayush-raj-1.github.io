@@ -5,6 +5,55 @@
 #radio .sound-art{height:95px;border-radius:15px;background:radial-gradient(ellipse at 72% 40%,#f8cfa8 0 5%,transparent 6%),linear-gradient(160deg,#151937,#54416f 55%,#d18aab 56%,#473153 58%,#181a37 93%);position:relative;overflow:hidden}#radio .sound-art span{position:absolute;inset:auto auto 11px 13px;color:#fff;font:600 .67rem monospace;letter-spacing:.18em;text-transform:uppercase}
 #radio .sound-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:12px 1px;border-bottom:1px solid var(--line)}#radio .sound-row small{display:block;color:var(--muted);font:normal .8rem/1.35 Inter,sans-serif;text-transform:none;letter-spacing:0}#radio .sound-row label{grid-column:1/-1;display:grid;grid-template-columns:4.5em 1fr;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}#radio .sound-switch{width:auto;height:33px;padding:0 12px;border:1px solid var(--line);border-radius:9px}#soundNote{font-size:.8rem;line-height:1.45;margin:10px 0 2px;color:var(--muted)}#quick[aria-pressed=true]{background:#72549b}#quick:disabled,#radio button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:850px){.neon-shore{width:59%}}@media(max-width:680px){.neon-shore{width:100%;height:260px;top:auto;bottom:0;mask-image:linear-gradient(180deg,transparent,#000 30%)}}
+</style><style id="portfolio-polish">
+/* Palette and motion follow the landscape without competing with it. */
+:root{--edge:#d6dfef;--panel:#fff;--panel-wash:#f4f8ff;--glow:#476be2;--secondary:#8159c2;--soft-shadow:0 12px 36px #2437650b;--ease-out:cubic-bezier(.21,.75,.28,1)}
+.night{--edge:#343454;--panel:#13172d;--panel-wash:#191a35;--glow:#a4adff;--secondary:#f795ca;--soft-shadow:0 12px 36px #0405113d}
+main{background:radial-gradient(ellipse at 88% 37%,#8ba5ef20,transparent 31%),linear-gradient(180deg,transparent 20%,#e7effd70 100%)}
+.night main{background:radial-gradient(ellipse at 92% 43%,#41307845,transparent 32%),radial-gradient(ellipse at 6% 80%,#26376c44,transparent 27%),#0c1023}
+header nav a{position:relative;padding:.25rem 0}
+header nav a::after{content:'';position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,var(--glow),var(--secondary));transform:scaleX(0);transform-origin:left;border-radius:4px}
+header nav a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+.intro .tag::before{background:linear-gradient(90deg,var(--glow),var(--secondary))}
+.intro h1 span{color:var(--secondary)}
+.intro .social{flex-wrap:wrap;gap:8px 10px}
+.intro .social a{padding:7px 11px;border:1px solid var(--edge);border-radius:11px;background:color-mix(in srgb,var(--panel) 80%,transparent)}
+.hero .research-jump{display:inline-flex;align-items:center;gap:.65rem;margin-top:20px;font-weight:700;color:var(--blue);min-height:36px}
+.research-jump span{font-size:1.12rem;color:inherit}
+.hero .research-jump:is(:hover,:focus-visible) span{transform:translateY(3px)}
+#research{padding-bottom:clamp(36px,5.5vw,76px)}
+:is(#research,#about)>h2::after{content:'';display:block;width:56px;height:3px;border-radius:6px;margin-top:13px;background:linear-gradient(90deg,var(--glow),var(--secondary))}
+#research details{position:relative;border:1px solid var(--edge);background:linear-gradient(112deg,var(--panel),var(--panel-wash));border-radius:19px;margin-top:13px;box-shadow:var(--soft-shadow)}
+#research summary{padding:19px 22px;grid-template-columns:minmax(112px,18%) minmax(0,1fr) 40px;gap:clamp(12px,3vw,32px);border-radius:inherit}
+#research details summary::after{border-color:var(--edge);background:var(--panel)}
+#research details[open]{border-color:var(--glow)}
+#research summary:focus-visible,.research-jump:focus-visible,.intro .social a:focus-visible{outline:2px solid var(--glow);outline-offset:4px}
+#research article{margin:0 24px 21px clamp(150px,21%,255px)}
+#about .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,28px)}
+#about .cols>div{padding:clamp(18px,3vw,32px);border:1px solid var(--edge);border-radius:19px;background:linear-gradient(135deg,var(--panel),var(--panel-wash));box-shadow:var(--soft-shadow)}
+#about .cols>div>p:last-child{margin-bottom:0}
+#outside-the-lab h3{padding-bottom:.6rem;border-bottom:1px solid var(--edge)}
+#contact{border-top:1px solid var(--edge)}
+#contact a{overflow-wrap:anywhere}
+@media(max-width:680px){
+  #about .cols{grid-template-columns:minmax(0,1fr)}
+  #research summary{grid-template-columns:minmax(0,1fr) 34px;padding:14px;gap:12px}
+  #research article{margin:0 14px 17px}
+  .hero .research-jump{margin-top:13px}
+}
+@media(hover:hover){#research details:hover{border-color:var(--glow);transform:translateY(-2px)}.intro .social a:hover{border-color:var(--glow)}}
+@media(prefers-reduced-motion:no-preference){
+  header nav a::after,.research-jump span,.intro .social a,#research details{transition:transform .24s var(--ease-out),border-color .24s ease,box-shadow .24s ease}
+  @keyframes drift-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .intro>.tag,.intro>h1,.intro>p,.intro>.social,.intro>.research-jump{animation:drift-in .66s var(--ease-out) both}
+  .intro>h1{animation-delay:55ms}.intro>p{animation-delay:115ms}.intro>.social{animation-delay:180ms}.intro>.research-jump{animation-delay:235ms}
+  .portfolio-arrived>*{animation:drift-in .49s var(--ease-out) both}
+  #research details[open]>article{animation:drift-in .26s var(--ease-out) both}
+  @supports(animation-timeline:scroll()){
+    @keyframes reading-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    body::after{content:'';position:fixed;z-index:8;top:0;left:0;width:100%;height:3px;pointer-events:none;background:linear-gradient(90deg,var(--glow),var(--secondary));transform-origin:left;animation:reading-line linear both;animation-timeline:scroll(root block)}
+  }
+}
 </style></head>
 <body id=home>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.4 23c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.8 0-1.3.4-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.5 4.5 18.5 4.8 18.5 4.8c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .7Z"/></symbol>
@@ -25,7 +74,7 @@
 <path d="M510 326h38m24 7h26m31 10h71m12 16h45m60-31h51m31 24h40m-319 26h76m123-1h66m-88 23h42" fill="none" stroke="#fba5cb" stroke-width="1" opacity=".37"/>
 </svg><div class=wrap><div class=intro><div class=tag>Data Science · IISER Bhopal</div><h1>Ayush Raj<span>.</span></h1>
 <p>I’m a data science undergraduate exploring how machine learning models adapt, reason and make decisions under uncertainty.</p>
-<div class=social><a href="https://github.com/AYUSH-RAJ-1"><svg><use href="#git"/></svg>GitHub</a><a href="https://www.linkedin.com/in/ayush-raj-raj/"><svg><use href="#in"/></svg>LinkedIn</a><a href="mailto:ayushraj06032004@gmail.com"><svg><use href="#mail"/></svg>Email</a></div></div></div><div class="player"><button id="listen" aria-haspopup="dialog" aria-controls="radio" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound</span></button><button id="quick" aria-pressed="false" aria-label="Play soft music"></button></div></section>
+<div class=social><a href="https://github.com/AYUSH-RAJ-1"><svg><use href="#git"/></svg>GitHub</a><a href="https://www.linkedin.com/in/ayush-raj-raj/"><svg><use href="#in"/></svg>LinkedIn</a><a href="mailto:ayushraj06032004@gmail.com"><svg><use href="#mail"/></svg>Email</a></div><a class="research-jump" href="#research">View research <span aria-hidden="true">↓</span></a></div></div><div class="player"><button id="listen" aria-haspopup="dialog" aria-controls="radio" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound</span></button><button id="quick" aria-pressed="false" aria-label="Play soft music"></button></div></section>
 <section class="wrap block" id=research><h2>Research & projects</h2>
 <details><summary><canvas class=art aria-hidden=true></canvas><div><small>Research internship · May – July 2026</small><h3>Continual test-time adaptation</h3><p>Adapting U-Net to retinal fundus images without source data or target labels.</p></div></summary><article>At IISER Bhopal, I worked with Dr. Vinod K. Kurmi to compare three approaches from the literature. I tested entropy minimization on all incoming images and on just the most confident predictions. A third approach used feature similarity to combine new image representations with stored examples. It performed best in our experiments.</article></details>
 <details><summary><canvas class=art aria-hidden=true></canvas><div><small>Ongoing project · Reinforcement learning</small><h3>Battery storage under uncertainty</h3><p>When should a battery charge or discharge if future energy supply and demand are uncertain?</p></div></summary><article>I’m studying how to frame battery management as a Markov decision process. The key trade-off is whether to use stored energy to cover a shortfall now or save it for a potentially larger shortfall later.</article></details>
@@ -68,4 +117,17 @@ function stopNature(){const t=ac.currentTime+.32;water.stop(t);windPulse.stop(t)
 async function toggle(i){if(busy||!Audio)return;busy=true;try{if(!ac)init();if(ac.state!=='running')await ac.resume();if(ac.state!=='running')throw Error('Audio unavailable');const p=parts[i];p.on=!p.on;fade(p);if(i===0)p.on?startMusic():stopMusic();else p.on?startNature():stopNature();note.textContent='Play either sound on its own, or layer them together.';sync()}catch{note.textContent='Audio could not start in this browser.'}finally{busy=false}}
 parts.forEach((p,i)=>{const key='lake-audio-'+i,v=stored(key);if(v!==null)p.volume.value=v;p.volume.oninput=()=>{fade(p);save(key,p.volume.value)};p.button.onclick=()=>toggle(i);p.button.disabled=!Audio});quick.onclick=()=>toggle(0);quick.disabled=!Audio;
 if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>document.body.classList.toggle('away',!entry.isIntersecting)).observe(document.querySelector('.hero'));sync();
+})();</script><script id="portfolio-motion">(()=>{
+ const preference=matchMedia('(prefers-reduced-motion: reduce)');
+ if(preference.matches || !('IntersectionObserver' in window)) return;
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting) continue;
+   observer.unobserve(entry.target);
+   if(!preference.matches && !entry.target.matches(':target,:focus-within')) entry.target.classList.add('portfolio-arrived');
+  }
+ },{threshold:.14});
+ document.querySelectorAll('#research details, #about .cols > div').forEach(element=>{
+  if(element.getBoundingClientRect().top >= innerHeight) observer.observe(element);
+ });
 })();</script></body></html>
