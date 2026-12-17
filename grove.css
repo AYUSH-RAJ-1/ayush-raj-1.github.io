@@ -105,3 +105,53 @@ html:not(.night) .forest-shore{opacity:.78;filter:sepia(.19) saturate(.9)}
  .battery i{transition:background .22s}
  .hero .intro .social a{transition:transform .2s,color .2s}
 }
+
+/* Reading view */
+header .bar{gap:20px}
+header #theme{margin:0}
+#simpleMode{display:flex;align-items:center;min-height:40px;font:inherit;font-size:.9rem;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+#simpleMode span{margin-left:.25em;color:inherit}
+#simpleMode i{display:block;width:34px;height:20px;border-radius:20px;background:#717789;margin-right:8px;padding:3px}
+#simpleMode i:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:white}
+#simpleMode[aria-checked=true] i{background:#177865}
+#simpleMode[aria-checked=true] i:before{transform:translateX(14px)}
+@media(max-width:930px){
+ header .bar{gap:10px}
+ header nav{gap:15px}
+ #simpleMode span{display:none}
+ header .cv{padding:9px 11px}
+}
+@media(max-width:780px){
+ header .bar{flex-wrap:wrap;height:auto;padding:10px 0;gap:6px}
+ header nav{order:3;width:100%;justify-content:space-between}
+ html{scroll-padding-top:110px}
+}
+@media(max-width:440px){
+ header .cv{font-size:0;gap:4px;padding:8px}
+ header .cv:after{content:'CV';font-size:.9rem}
+ #simpleMode{margin-right:4px}
+}
+html.simple,.simple *,.simple *::before,.simple *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.simple .hero :is(canvas,.forest-shore,.motion,.player,.research-jump,.tag),.simple #research .art,.simple .experiment,.simple #outside-the-lab .court,.simple header nav a:after,.simple .social svg{display:none!important}
+.simple .wrap{max-width:820px}
+.simple header{position:static;backdrop-filter:none}
+html.simple{scroll-padding-top:14px}
+.simple body :is(header,.hero,#contact,#research details,#about .cols>div){background:transparent!important;box-shadow:none!important;transform:none!important}
+.simple .hero .intro{width:100%;padding:36px 0 24px}
+.simple .intro h1{font-size:2.5rem;letter-spacing:-.04em;margin:0 0 12px}
+.simple .intro p{max-width:68ch;font-size:1.05rem}
+.simple .hero .intro .social{margin-top:10px;gap:20px}
+.simple .hero .intro .social a{color:var(--blue);text-decoration:underline;text-underline-offset:4px;transform:none}
+.simple #research,.simple #about,.simple #contact .block{padding:28px 0}
+.simple #research h2,.simple #about h2,.simple #contact h2{font-size:1.6rem;margin:0 0 10px}
+.simple #research details{border:0;border-bottom:1px solid var(--edge);border-radius:0;margin:0}
+.simple #research summary{grid-template-columns:1fr 28px;padding:16px 0;gap:8px;background:none}
+.simple #research summary:after{border:0;background:none;transform:none;width:28px}
+.simple #research summary h3,.simple #about .cols h3{font-size:1.18rem;margin:5px 0}
+.simple #research article{margin:0 0 18px}
+.simple #about .cols{display:block}
+.simple #about .cols>div{border:0;padding:10px 0}
+.simple .skills{display:block}
+.simple .skills li{display:inline;border:none;background:none;padding:0;font-size:1rem}
+.simple .skills li:not(:last-child):after{content:", "}
+.simple body::after{display:none}

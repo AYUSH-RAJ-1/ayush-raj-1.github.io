@@ -17,7 +17,9 @@ button.className='motion';hero.parentNode.append(button);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let playing=!reduce.matches, visible=true, time=0, last=0, frame=0, scene;
 const {PI,sin,cos,exp}=Math;
+function simpleView(){return document.documentElement.classList.contains("simple")}
 function build(){
+  if(simpleView()||!hero.clientWidth)return;
   const dark=document.documentElement.classList.contains("night");
   const [ctx,w,h]=context(hero),d=hero.width/w;
   const layers=[],water=h*.643,sx=w*(w<600?.57:.64),sy=h*.337;
@@ -154,7 +156,7 @@ function build(){
   }
   const touches=[];
   hero.onpointerdown=e=>{
-    if(!playing||e.offsetY<water)return;
+    if(simpleView()||!playing||e.offsetY<water)return;
     touches.push([e.offsetX,e.offsetY,time]);
     if(touches.length>6)touches.shift()
   };
@@ -210,7 +212,7 @@ function build(){
   };scene(time)
 }
 function tick(now){
-  if(!playing||!visible||document.hidden)return;
+  if(simpleView()||!playing||!visible||document.hidden)return;
   if(now-last>=40){time+=Math.min(.08,(now-last)/1000);last=now;scene(time)}
   frame=requestAnimationFrame(tick)
 }
@@ -219,14 +221,14 @@ function sync(){
   button.setAttribute('aria-label',playing?'Pause landscape animation':'Play landscape animation');
   button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(playing?'M5 3h5v18H5zM14 3h5v18h-5z':'M6 3v18l15-9z')+'"/></svg>';
   button.title=button.getAttribute("aria-label");button.append(playing?"Pause scene":"Play scene");
-  if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
+  if(!simpleView()&&playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
 }
 button.onclick=()=>{playing=!playing;sync()};
 reduce.onchange=()=>{playing=!reduce.matches;sync()};
 document.addEventListener('visibilitychange',sync);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(hero);
 build();sync();new ResizeObserver(build).observe(hero);
-function draw(){arts.forEach((el,k)=>{let [c,w,h]=context(el);c.fillStyle=['#0f1b35','#e5f2ed','#ebeaff'][k];c.fillRect(0,0,w,h);c.translate(w/2,h/2);c.scale(h/120,h/120)
+function draw(){if(simpleView())return;arts.forEach((el,k)=>{let [c,w,h]=context(el);c.fillStyle=['#0f1b35','#e5f2ed','#ebeaff'][k];c.fillRect(0,0,w,h);c.translate(w/2,h/2);c.scale(h/120,h/120)
 if(!k){let g=c.createRadialGradient(-28,0,2,0,0,65);['#fff4ab','#f8914a','#d64a2e','#822336','#231332'].forEach((v,i)=>g.addColorStop(i/4,v));c.fillStyle=g;c.beginPath();c.arc(0,0,55,0,7);c.fill();c.clip();let seed=732;function branch(x,y,a,r,b){if(!b)return;let rand=()=>((seed=seed*16807%2147483647)/2147483647-.5);let X=x+r*Math.cos(a),Y=y+r*Math.sin(a);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo((X+x)/2+rand()*6,(Y+y)/2+rand()*6,X,Y);c.strokeStyle='#781931ac';c.lineWidth=b*.21;c.stroke();branch(X,Y,a+rand()*.9,r*.88,b-1);branch(X,Y,a+rand()*2,r*.65,b-1)}for(let i=0;i<9;i++)branch(-27,0,i*.7,14,7)}
 else if(k===1){
  c.fillStyle='#102e33';c.fillRect(-w,-h,w*2,h*2);
@@ -246,3 +248,5 @@ else if(k===1){
 }})}
 let prevWidth=0;
 new ResizeObserver(()=>{if(prevWidth!==document.body.clientWidth){prevWidth=document.body.clientWidth;draw()}}).observe(document.body);draw()
+
+window.addEventListener('portfolio-mode',()=>{build();draw();sync()});
